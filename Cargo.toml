@@ -7,6 +7,7 @@ readme = "README.md"
 license = "MIT"
 authors = ["Jacobtread <jacobtread@gmail.com>"]
 repository = "https://github.com/tilepad/tilepad-cli"
+homepage = "https://tilepad.pages.dev"
 
 [package.metadata.wix]
 upgrade-guid = "DD10BDA8-A1C4-4D3F-914C-6E291EFDF7F8"
