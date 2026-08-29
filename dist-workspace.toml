@@ -23,3 +23,5 @@ install-updater = false
 publish-jobs = ["npm", "homebrew"]
 # A GitHub repo to push Homebrew formulas to
 tap = "jacobtread/homebrew-tap"
+# Skip checking whether the specified configuration files are up to date
+allow-dirty = ["ci"]
