@@ -10,6 +10,8 @@ mod server;
 mod unlink;
 mod zip;
 
+pub const DEFAULT_SERVER_PORT: u16 = 8532;
+
 #[derive(Parser)]
 #[command(version, about, long_about = None)]
 struct Args {
@@ -108,7 +110,7 @@ fn main() -> eyre::Result<()> {
         }
     };
 
-    let port = args.port.unwrap_or(8532);
+    let port = args.port.unwrap_or(DEFAULT_SERVER_PORT);
 
     match command {
         Commands::Bundle { path, output, name } => bundle::bundle(path, output, name),

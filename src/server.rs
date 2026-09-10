@@ -4,6 +4,7 @@ use serde::Deserialize;
 use tilepad_manifest::plugin::PluginId;
 
 const IDENTIFIER: &str = "TILEPAD_CONTROLLER_SERVER";
+const SERVER_HOST: &str = "127.0.0.1";
 
 #[derive(Deserialize)]
 pub struct ServerDetails {
@@ -22,7 +23,7 @@ pub fn try_reload_plugins(port: u16) -> eyre::Result<()> {
         .timeout(Duration::from_secs(5))
         .build()?;
     let response = client
-        .post(format!("http://127.0.0.1:{port}/dev/reload_plugins"))
+        .post(format!("http://{SERVER_HOST}:{port}/dev/reload_plugins"))
         .send()?;
 
     response.error_for_status()?;
@@ -43,7 +44,7 @@ pub fn stop_plugin(port: u16, plugin_id: PluginId) -> eyre::Result<()> {
         .build()?;
     let response = client
         .post(format!(
-            "http://127.0.0.1:{port}/dev/plugin/{plugin_id}/stop"
+            "http://{SERVER_HOST}:{port}/dev/plugin/{plugin_id}/stop"
         ))
         .send()?;
 
@@ -65,7 +66,7 @@ pub fn restart_plugin(port: u16, plugin_id: PluginId) -> eyre::Result<()> {
         .build()?;
     let response = client
         .post(format!(
-            "http://127.0.0.1:{port}/dev/plugin/{plugin_id}/restart"
+            "http://{SERVER_HOST}:{port}/dev/plugin/{plugin_id}/restart"
         ))
         .send()?;
 
@@ -80,7 +81,7 @@ pub fn get_local_server(port: u16) -> eyre::Result<ServerDetails> {
         .timeout(Duration::from_secs(5))
         .build()?;
     let response = client
-        .get(format!("http://127.0.0.1:{port}/server/details"))
+        .get(format!("http://{SERVER_HOST}:{port}/server/details"))
         .send()?;
     let response = response.error_for_status()?;
     let body: ServerDetails = response.json()?;
